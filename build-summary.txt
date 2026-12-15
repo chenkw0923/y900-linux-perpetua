@@ -1,0 +1,11 @@
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-asus-vivobook-s15.dtb
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-asus-zenbook-a14.dtb
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-asus-zenbook-a14-lcd.dtb
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-crd.dtb
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-hp-omnibook-x14.dtb
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-lenovo-thinkbook-16.dtb
+  DTC     arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali.dtb
+  DTC     arch/arm64/boot/dts/qcom/x1p42100-microsoft-sp12in.dtb
+  DTC     drivers/of/empty_root.dtb
+BUILD_EXIT=0
+BUILD_EXIT=0 (成功), Image 41MB, modules 949, dtb 140KB

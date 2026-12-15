@@ -1,0 +1,10 @@
+# Never commit device-specific or vendor binaries
+stock-images/
+fw/
+*.img
+Image-*
+boot-*
+*.tar.gz
+handoff-data/core/getprop.txt
+handoff-data/core/bootconfig.txt
+handoff-data/HARDWARE_READONLY_SURVEY.txt

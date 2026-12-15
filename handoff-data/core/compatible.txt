@@ -1,0 +1,5 @@
+qcom,sun-qrd
+qcom,sun
+qcom,sunp-qrd
+qcom,sunp
+qcom,qrd

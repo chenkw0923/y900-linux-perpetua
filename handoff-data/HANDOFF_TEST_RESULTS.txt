@@ -1,0 +1,35 @@
+Y900 (TB522FU) fdt-handoff verification — 2026-12-15 22:5x GMT+8
+Harness: Perpetua perpetua/v7.3 devices/handoff/test (arch/arm64/kernel/fdt-handoff.c
+compiled verbatim from upstream with its host shim and libfdt).
+
+Inputs:
+  BUILTIN = handoff-data/size-A.dtb
+            root-compatible handoff: stock-compatible = "qcom,sun-qrd"
+            stock-bootargs / stock-model omitted (optional identities; see RESOLVED_HANDOFF.md)
+            keep-initrd retained
+  STOCK   = handoff-data/core/stock.dtb (938922 B, from /sys/firmware/fdt)
+  KSTART  = 0xa8010000   (Kernel code, /proc/iomem)
+  KEND    = 0xaa35ffff   (Kernel data, /proc/iomem)
+
+Case 1 — this device's builtin + this device's stock (expect exit 0):
+  ready: the kernel boots its built-in tree
+  model: Lenovo Y900 (TB522FU)
+  bootargs: rdinit=/init console=tty0 panic=0 loglevel=7 log_buf_len=2M bootconfig mem_sleep_default=s2idle
+  memory: 16 ranges, 45 reservations
+  initrd: 0xb7565000-0xb7ffea74
+  EXIT=0   PASS
+
+Case 2 — this device's builtin + another device's stock (expect exit 2):
+  other-stock.dtb: root compatible/model replaced with qcom,other-device
+  not this device: the kernel boots the bootloader's tree
+  EXIT=2   PASS
+
+Case 3 — another device's builtin + this device's stock (expect exit 2):
+  other-builtin.dtb: stock-compatible replaced with qcom,not-this-device
+  not this device: the kernel boots the bootloader's tree
+  EXIT=2   PASS
+
+Note: an earlier attempt with the placeholder stock-bootargs = "y900" failed Case 1
+(EXIT=2) because "y900" is not a word in the stock bootargs. The bootargs identity
+is optional in fdt_handoff_match(); removing the placeholder and keeping the real
+root compatible is sufficient and verified above.
